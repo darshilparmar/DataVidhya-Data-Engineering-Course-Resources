@@ -1,29 +1,13 @@
-version: '3'
+# Older setup from the videos. The bitnami/spark master and worker images were
+# removed from Docker Hub in 2025, so they are gone from this file. They were not
+# connected to the notebook anyway: Spark runs in local mode inside this container.
+# Prefer ../docker-compose.yml, which also shares the course notebooks and data/.
 services:
   spark:
-    image: jupyter/pyspark-notebook
+    image: quay.io/jupyter/pyspark-notebook:spark-3.5.3
     ports:
-      - "8888:8888"  # Jupyter Notebook
-      - "4040:4040"  # Spark UI
+      - "127.0.0.1:8888:8888"  # Jupyter Notebook
+      - "127.0.0.1:4040:4040"  # Spark UI
     volumes:
-      - ./files/data:/home/jovyan/work/files/data
       - ./files:/home/jovyan/work/files
-    environment:
-      - JUPYTER_ENABLE_LAB=yes
-    command: start.sh jupyter lab --NotebookApp.token=''
-
-  spark-master:
-    image: bitnami/spark:latest
-    environment:
-      - SPARK_MODE=master
-    ports:
-      - "8080:8080"
-      - "7077:7077"
-
-  spark-worker:
-    image: bitnami/spark:latest
-    environment:
-      - SPARK_MODE=worker
-      - SPARK_MASTER_URL=spark://spark-master:7077
-    depends_on:
-      - spark-master
+    command: start-notebook.py --IdentityProvider.token=''

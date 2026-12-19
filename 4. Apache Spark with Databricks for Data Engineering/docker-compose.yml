@@ -1,0 +1,14 @@
+# Run PySpark + JupyterLab locally. Start from this folder with: docker compose up -d
+# JupyterLab: http://localhost:8888  (open the "work" folder)
+# Spark UI:   http://localhost:4040  (while a SparkSession is running)
+# Guide: https://datavidhya.com/learn/pyspark/spark-foundations/install-spark-docker/
+services:
+  spark:
+    image: quay.io/jupyter/pyspark-notebook:spark-3.5.3
+    container_name: spark-notebook
+    ports:
+      - "127.0.0.1:8888:8888"   # JupyterLab
+      - "127.0.0.1:4040:4040"   # Spark UI
+    volumes:
+      - ./:/home/jovyan/work
+    command: start-notebook.py --IdentityProvider.token=''
